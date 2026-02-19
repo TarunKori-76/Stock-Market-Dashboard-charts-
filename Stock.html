@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stock Market Dashboard</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="mark">U</div>
+        <div class="text">
+          <h2>UpStocks</h2>
+          <p>Market Dashboard</p>
+        </div>
+      </div>
+
+      <div class="watchlist">
+        <h3>Watchlist</h3>
+
+        <div id="watchlist" class="watchlist-items"></div>
+
+        <div class="add-row">
+          <input id="symbolInput" type="text" placeholder="Add symbol (AAPL, TSLA)"/>
+          <button id="addBtn">Add</button>
+        </div>
+
+        <p class="hint">
+          Free API supports US stocks only: AAPL, TSLA, MSFT, AMZN, NVDA
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <div>
+          <h1>Live Market</h1>
+          <p id="pollStatus">Polling: stopped</p>
+        </div>
+
+        <div class="controls">
+          <button id="startBtn" class="btn primary">Start Live</button>
+          <button id="stopBtn" class="btn ghost">Stop</button>
+          <button id="refreshBtn" class="btn ghost">Refresh</button>
+        </div>
+      </header>
+
+      <!-- Overview -->
+      <section class="grid">
+
+        <div class="card big">
+          <div class="card-head">
+            <div>
+              <p class="label">Selected Stock</p>
+              <h2 id="stockName">—</h2>
+              <p id="stockSymbol" class="sub">—</p>
+            </div>
+
+            <div class="price-block">
+              <p id="stockPrice" class="price">—</p>
+              <p id="stockChange" class="change">—</p>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <canvas id="chart"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="label">Day Range</p>
+          <h3 id="dayRange">—</h3>
+          <p class="muted">Low / High</p>
+        </div>
+
+        <div class="card">
+          <p class="label">Open</p>
+          <h3 id="openPrice">—</h3>
+          <p class="muted">Opening Price</p>
+        </div>
+
+        <div class="card">
+          <p class="label">Previous Close</p>
+          <h3 id="prevClose">—</h3>
+          <p class="muted">Last session</p>
+        </div>
+
+      </section>
+
+      <!-- Table -->
+      <section class="card table-card">
+        <div class="table-head">
+          <h3>Market Snapshot</h3>
+          <p class="muted">Updates on every poll</p>
+        </div>
+
+        <div class="table">
+          <div class="t-row t-head">
+            <div>Symbol</div>
+            <div>Price</div>
+            <div>Change</div>
+            <div>High</div>
+            <div>Low</div>
+          </div>
+
+          <div id="tableBody"></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>Powered by Stooq Free API • Polling + Chart.js</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
